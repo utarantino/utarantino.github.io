@@ -3,7 +3,7 @@
     - invited: true
       upcoming: true 
       lines:
-      - "*An arrow-algebraic approach to realizability*"
+      - "*[An arrow-algebraic approach to realizability](files/slides/chocola-11-26.pdf)*"
       - "CHoCoLa · *ENS de Lyon*"
   
     - lines:
