@@ -534,6 +534,40 @@ hr {
   line-height: 1.5;
 }
 
+.itaca-link {
+  white-space: nowrap;
+  color: inherit;
+}
+
+.itaca-link em {
+  color: var(--color-accent);
+}
+
+.itaca-link:hover em {
+  color: var(--color-accent-hover);
+}
+
+.itaca-link::after {
+  content: "";
+  display: inline-block;
+  width: 1.35em;
+  height: 1.1em;
+  margin-left: 0.4em;
+  margin-right: 0.2em;
+  vertical-align: -0.2em;
+  background: url('/assets/img/itaca.svg') center / contain no-repeat;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .itaca-link::after {
+    transition: transform 160ms ease;
+  }
+
+  .itaca-link:hover::after {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+}
+
 .timeline-tag {
   color: var(--color-accent);
   font-size: 9px;
