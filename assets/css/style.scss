@@ -535,34 +535,58 @@ hr {
 }
 
 .itaca-link {
-  white-space: nowrap;
-  color: inherit;
+  display: inline-grid;
+  grid-template-columns: auto 1.35em;
+  align-items: baseline;
+  column-gap: 0.4em;
+  padding-right: 0.2em;
 }
 
-.itaca-link em {
-  color: var(--color-accent);
+/* Stack the hull and sail so they can be coloured independently. */
+.itaca-link::before,
+.itaca-link::after {
+  content: "";
+  grid-area: 1 / 2;
+  align-self: center;
+  height: 1.1em;
+  margin-bottom: 0.2em;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
 
-.itaca-link:hover em {
-  color: var(--color-accent-hover);
+.itaca-link::before {
+  -webkit-mask-image: url('/assets/img/itaca-hull.svg');
+  mask-image: url('/assets/img/itaca-hull.svg');
+  background-color: #271e13;
 }
 
 .itaca-link::after {
-  content: "";
-  display: inline-block;
-  width: 1.35em;
-  height: 1.1em;
-  margin-left: 0.4em;
-  margin-right: 0.2em;
-  vertical-align: -0.2em;
-  background: url('/assets/img/itaca.svg') center / contain no-repeat;
+  -webkit-mask-image: url('/assets/img/itaca-sail.svg');
+  mask-image: url('/assets/img/itaca-sail.svg');
+  background-color: #b84f2c;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .itaca-link::before {
+    background-color: var(--color-text);
+  }
+
+  .itaca-link:hover::before {
+    background-color: var(--color-accent-hover);
+  }
+
+  .itaca-link::after {
+    background-color: #ea8d69;
+  }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .itaca-link::before,
   .itaca-link::after {
     transition: transform 160ms ease;
   }
 
+  .itaca-link:hover::before,
   .itaca-link:hover::after {
     transform: translateY(-2px) rotate(-6deg);
   }
