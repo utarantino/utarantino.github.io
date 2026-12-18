@@ -358,6 +358,7 @@
 <% groups.each_with_index do |group, group_index| %>
   <% group["items"].each_with_index do |item, item_index| %>
 
+    \Needspace{2.5\baselineskip}%
     \cvtimelineitem{<%= item_index.zero? ? tex(cv_date(group)) : "" %>}{%
       <%= render_item(item) %>
     }

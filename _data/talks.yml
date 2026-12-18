@@ -1,5 +1,9 @@
 - date: "2026"
   items:
+    - lines:
+      - "*[Conceptual completions of doctrines](files/slides/ItaCa-workshop-2026.pdf)*"
+      - "ItaCa Workshop 2026 · *Università degli Studi di Firenze*"
+
     - invited: true
       lines:
       - "*[An arrow-algebraic approach to realizability](files/slides/chocola-11-26.pdf)*"

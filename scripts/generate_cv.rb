@@ -116,6 +116,9 @@ class CvRenderer
       token
     end
 
+    # Normalize [*italic link*](url) and discard its optional Kramdown CSS class.
+    source.gsub!(/\[\*([^\]]+)\*\]\(([^)]+)\)(?:\{:\.[\w-]+\})?/, '*[\1](\2)*')
+
     # *[italic link](url)*
     source.gsub!(
       /\*\[([^\]]+)\]\(([^)]+)\)\*/
