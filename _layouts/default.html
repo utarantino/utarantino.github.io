@@ -6,7 +6,6 @@
     <meta name="color-scheme" content="light dark">
     {% seo %}
     {% include head-custom.html %}
-    {% include theme.html %}
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
   </head>
   <body>
@@ -45,23 +44,12 @@
       </header>
 
       <main id="main-content" tabindex="-1">
-        <div class="head">
-          <nav class="navigation" aria-label="Main">
-            {% assign pages = site.pages | where_exp: 'item', 'item.nav_order != nil' | sort: 'nav_order' %}
-            {% for item in pages %}
-              <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | default: 'Home' }}</a>
-            {% endfor %}
-          </nav>
-          <button class="palette" type="button" aria-label="Switch colour theme" hidden>
-            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.7 14.9A9 9 0 0 1 9.1 3.3 9 9 0 1 0 20.7 14.9Z"/>
-            </svg>
-            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.3"/>
-              <path d="M12 1.7V4m0 16v2.3M1.7 12H4m16 0h2.3M4.6 4.6l1.7 1.7m11.4 11.4 1.7 1.7m0-14.8-1.7 1.7M6.3 17.7l-1.7 1.7"/>
-            </svg>
-          </button>
-        </div>
+        <nav class="navigation" aria-label="Main">
+          {% assign pages = site.pages | where_exp: 'item', 'item.nav_order != nil' | sort: 'nav_order' %}
+          {% for item in pages %}
+            <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | default: 'Home' }}</a>
+          {% endfor %}
+        </nav>
         {{ content }}
         {% unless page.url == '/' %}
           <a class="return" href="{{ '/' | relative_url }}">{% include arrow.html %} Home</a>
