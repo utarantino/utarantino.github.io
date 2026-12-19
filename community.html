@@ -1,0 +1,27 @@
+---
+layout: default
+title: Community
+permalink: /community/
+nav_order: 5
+---
+<div class="section-top"><h2>Community and events</h2></div>
+<ul class="activities">
+  {% for group in site.data.community %}
+    {% for item in group.items %}
+      <li class="career">
+        <p class="yr">
+          {% if group.date %}
+            {{ group.date }}
+          {% elsif group.ongoing %}
+            since {{ group.start }}
+          {% else %}
+            {{ group.start }}{% if group.end %}–{{ group.end }}{% endif %}
+          {% endif %}
+        </p>
+        <div class="community-line">
+          {% for line in item.lines %}{{ line | markdownify }}{% endfor %}
+        </div>
+      </li>
+    {% endfor %}
+  {% endfor %}
+</ul>

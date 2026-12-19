@@ -1,177 +1,73 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-{% seo %}
-    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    <meta name="color-scheme" content="light dark">
+    {% seo %}
     {% include head-custom.html %}
+    {% include theme.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    
-    <div class="wrapper">
-      <header>
-        <h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-          <p class="pronouns">{{ site.pronouns }}</p>
-
+    <a class="skip" href="#main-content">Skip to main content</a>
+    <div class="layout">
+      <header class="profile">
+        <div class="identity">
           {% if site.logo %}
-            <img class="profile-photo"
-                src="{{ site.logo | relative_url }}"
-                alt="Portrait by Marta Meinardi">
+            <a class="portrait" href="{{ '/' | relative_url }}" aria-label="Home">
+              <img src="{{ site.logo | relative_url }}" width="200" height="200" alt="Portrait by Marta Meinardi">
+            </a>
           {% endif %}
-
-          <p class="bio">{{ site.bio }}</p>     
-                          
-          <div class="contacts">
-
-            <address class="contact-details">
-              <h4><span class="email" aria-hidden="true"></span>e-mail</h4>
-              <p>tarantino <i>at</i> irif <i>dot</i> fr</p>
-
-              <h4><span class="address" aria-hidden="true"></span>address</h4>
-              <p>{{ site.location }}</p>
-            </address>
-
-            <nav class="academic-profiles" aria-label="Academic profiles">
-              <h4><span class="links" aria-hidden="true"></span>links</h4>
-
-              <div class="academic-links">
-                <a href="{{ '/cv/cv.pdf' | relative_url }}">CV</a>
-                <a href="{{ site.arxiv }}">ArXiv</a>
-                <a href="{{ site.hal }}">HAL</a>
-                <a href="{{ site.researchgate }}">ResearchGate</a>
-                <a href="{{ site.googlescholar }}">Google Scholar</a>
-              </div>
-            </nav>
-
-          </div>        
+          <div class="name">
+            {% assign first_name = site.title | split: ' ' | first %}
+            <h1><a href="{{ '/' | relative_url }}">{{ first_name }} <em>{{ site.title | remove_first: first_name | strip }}</em></a></h1>
+            <p>{{ site.pronouns }}</p>
+          </div>
+        </div>
+        <div class="details">
+          <div class="contact">
+            <p>IRIF, {{ site.employer }}</p>
+            <p>tarantino <i>at</i> irif <i>dot</i> fr</p>
+          </div>
+          <div class="signature">
+            <a class="cv" href="{{ '/cv/cv.pdf' | relative_url }}">Curriculum vitae
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <path d="M1.5 10.5 10.5 1.5m-8 0h8v8"/>
+              </svg>
+            </a>
+            <a class="boat" href="https://progetto-itaca.github.io/" title="ItaCa" aria-label="ItaCa">
+              <span class="ship" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="contacts-extra">{% include profiles.html %}</div>
+        </div>
       </header>
 
-      <main id="main-content">
+      <main id="main-content" tabindex="-1">
+        <div class="head">
+          <nav class="navigation" aria-label="Main">
+            {% assign pages = site.pages | where_exp: 'item', 'item.nav_order != nil' | sort: 'nav_order' %}
+            {% for item in pages %}
+              <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | default: 'Home' }}</a>
+            {% endfor %}
+          </nav>
+          <button class="palette" type="button" aria-label="Switch colour theme" hidden>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.7 14.9A9 9 0 0 1 9.1 3.3 9 9 0 1 0 20.7 14.9Z"/>
+            </svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.3"/>
+              <path d="M12 1.7V4m0 16v2.3M1.7 12H4m16 0h2.3M4.6 4.6l1.7 1.7m11.4 11.4 1.7 1.7m0-14.8-1.7 1.7M6.3 17.7l-1.7 1.7"/>
+            </svg>
+          </button>
+        </div>
         {{ content }}
+        {% unless page.url == '/' %}
+          <a class="return" href="{{ '/' | relative_url }}">{% include arrow.html %} Home</a>
+        {% endunless %}
       </main>
+      <footer class="mobile-links">{% include profiles.html %}</footer>
     </div>
-
-  <script>
-    const sections = document.querySelectorAll('.home-section');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let animating = false;
-
-    const timing = {
-      duration: 100,
-      easing: 'ease-out'
-    };
-
-    async function openSection(section) {
-      const summary = section.querySelector(':scope > summary');
-      const content = section.querySelector(':scope > .home-section-content');
-
-      section.open = true;
-
-      if (reducedMotion.matches) return;
-
-      const collapsedHeight = summary.offsetHeight;
-      const expandedHeight = section.offsetHeight;
-
-      section.style.overflow = 'hidden';
-
-      const heightAnimation = section.animate(
-        [
-          { height: `${collapsedHeight}px` },
-          { height: `${expandedHeight}px` }
-        ],
-        timing
-      );
-
-      const contentAnimation = content.animate(
-        [
-          { opacity: 0.65, transform: 'translateY(-2px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ],
-        timing
-      );
-
-      await Promise.all([
-        heightAnimation.finished,
-        contentAnimation.finished
-      ]).catch(() => {});
-
-      section.style.overflow = '';
-    }
-
-    async function closeSection(section) {
-      const summary = section.querySelector(':scope > summary');
-      const content = section.querySelector(':scope > .home-section-content');
-
-      if (reducedMotion.matches) {
-        section.open = false;
-        return;
-      }
-
-      const expandedHeight = section.offsetHeight;
-      const collapsedHeight = summary.offsetHeight;
-
-      section.style.overflow = 'hidden';
-
-      const heightAnimation = section.animate(
-        [
-          { height: `${expandedHeight}px` },
-          { height: `${collapsedHeight}px` }
-        ],
-        timing
-      );
-
-      const contentAnimation = content.animate(
-        [
-          { opacity: 1, transform: 'translateY(0)' },
-          { opacity: 0.65, transform: 'translateY(-2px)' }
-        ],
-        timing
-      );
-
-      await Promise.all([
-        heightAnimation.finished,
-        contentAnimation.finished
-      ]).catch(() => {});
-
-      section.open = false;
-      section.style.overflow = '';
-    }
-
-    const desktopAccordion = window.matchMedia(
-      '(hover: hover) and (pointer: fine)'
-    );
-
-    sections.forEach(section => {
-      const summary = section.querySelector(':scope > summary');
-
-      summary.addEventListener('click', async event => {
-        event.preventDefault();
-
-        if (animating) return;
-        animating = true;
-
-        if (section.open) {
-          await closeSection(section);
-        } else {
-          if (desktopAccordion.matches) {
-            const current = document.querySelector('.home-section[open]');
-
-            if (current && current !== section) {
-              await closeSection(current);
-            }
-          }
-
-          await openSection(section);
-        }
-
-        animating = false;
-      });
-    });
-  </script>
-
-  
   </body>
 </html>

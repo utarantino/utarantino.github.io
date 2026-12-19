@@ -1,0 +1,24 @@
+---
+layout: default
+title: Teaching
+permalink: /teaching/
+nav_order: 4
+---
+<div class="section-top"><h2>Teaching</h2></div>
+<ul class="activities">
+  {% for term in site.data.teaching %}
+    {% for item in term.items %}
+      {% assign course = item.lines[0] | split: ' · ' %}
+      <li class="career">
+        <p class="yr">{{ term.date }}</p>
+        <div>
+          <h3>{{ course.first | escape }}</h3>
+          <div class="meta">
+            {% if course.size > 1 %}{{ course[1] | markdownify }}{% endif %}
+            {% for line in item.lines offset:1 %}{{ line | markdownify }}{% endfor %}
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  {% endfor %}
+</ul>

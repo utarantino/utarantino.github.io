@@ -1,51 +1,10 @@
-<div class="timeline">
-  {% for group in include.data %}
-
-    {% capture date_label %}
-      {% if group["date"] %}
-        {{ group["date"] }}
-      {% elsif group["ongoing"] %}
-        since {{ group["start"] }}
-      {% elsif group["end"] %}
-        {{ group["start"] }} – {{ group["end"] }}
-      {% elsif group["start"] %}
-        {{ group["start"] }}
-      {% else %}
-        {{ group["label"] }}
-      {% endif %}
-    {% endcapture %}
-
-    <div class="timeline-year">
-      <h4 class="year">{{ date_label | strip }}</h4>
-
-      <div class="timeline-events">
-        {% for item in group.items %}
-          <div class="timeline-item">
-            {% for line in item.lines %}
-              {% assign rendered = line | markdownify | strip %}
-              {% assign now = site.time | date: "%s" | plus: 0 %}
-              {% assign new_until = item.new_until | date: "%s" | plus: 0 %}
-
-              <div class="timeline-line">
-                {{ rendered | remove: '<p>' | remove: '</p>' }}
-
-                {% if forloop.first and item.new_until and now <= new_until %}
-                  · <span class="timeline-tag">new</span>
-                {% endif %}
-
-                {% if forloop.first and item.invited %}
-                  · <span class="timeline-tag">invited</span>
-                {% endif %}
-
-                {% if forloop.first and item.upcoming %}
-                  · <span class="timeline-tag">upcoming</span>
-                {% endif %}
-              </div>
-            {% endfor %}
-          </div>
-        {% endfor %}
-      </div>
-    </div>
-
-  {% endfor %}
-</div>
+{% for group in include.data %}
+  <div class="year">
+    <p class="yr">{{ group.date }}</p>
+    <ul class="entries">
+      {% for item in group.items %}
+        {% include entry.html item=item talks=include.talks archive=true %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endfor %}

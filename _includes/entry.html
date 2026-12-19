@@ -1,0 +1,24 @@
+{% comment %}The same Markdown feeds the CV. Resolve its file links from any page.{% endcomment %}
+{% assign file_prefix = '/files/' | relative_url | prepend: '](' %}
+{% assign title = include.item.lines[0] | replace: '](files/', file_prefix | markdownify | strip | remove: '<p>' | remove: '</p>' %}
+{% if include.talks and title contains '<a ' %}
+  {% assign venue = include.item.lines[1] | markdownify | strip_html | strip %}
+  {% capture link %}<a aria-label="{{ title | strip_html | escape_once }} — {{ venue | escape_once }} (PDF)" {% endcapture %}
+  {% assign title = title | replace_first: '<a ', link %}
+{% endif %}
+<li class="entry">
+  <h3>{{ title }}</h3>
+  {% for line in include.item.lines offset:1 %}
+    <p class="meta">
+      {{ line | replace_first: 'Joint work with ', 'with ' | markdownify | strip | remove: '<p>' | remove: '</p>' }}
+      {% if forloop.first %}
+        {% if include.item.invited %}<span class="tag">·&ensp;<i>invited</i></span>{% endif %}
+        {% if include.item.upcoming %}<span class="tag">·&ensp;<i>upcoming</i></span>{% endif %}
+        {% if include.archive and include.item.new_until %}
+          {% assign today = site.time | date: '%Y-%m-%d' %}
+          {% if today <= include.item.new_until %}<span class="tag">·&ensp;<i>new</i></span>{% endif %}
+        {% endif %}
+      {% endif %}
+    </p>
+  {% endfor %}
+</li>
