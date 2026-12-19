@@ -415,8 +415,7 @@ main {
 .intro p + p {
   margin-top: 1.05rem;
 }
-.recent,
-.following {
+.recent {
   margin-top: 2.45rem;
 }
 .latest {
@@ -504,10 +503,35 @@ h2 {
   font-variant-numeric: tabular-nums;
   color: var(--quiet);
 }
+.papers + .papers {
+  margin-top: 2.1rem;
+}
+.papers h2 {
+  font: italic 400 1.14rem/1.2rem var(--display);
+  letter-spacing: -0.009em;
+  text-align: center;
+  margin-bottom: 1.05rem;
+  break-after: avoid;
+}
+.papers .year {
+  grid-template-columns: 4rem minmax(0, 1fr);
+}
+.papers .year + .year {
+  margin-top: 1.35rem;
+}
+.papers .entry + .entry {
+  margin-top: 1.2rem;
+}
+.papers .entry h3 {
+  font-size: 1.0625rem;
+}
+.papers .meta {
+  text-wrap: pretty;
+}
 .archive .entry + .entry {
   margin-top: 1.18rem;
 }
-.year + .year {
+.talks .year + .year {
   border-top: 1px solid var(--line);
   margin-top: 1.6rem;
   padding-top: 1.45rem;
@@ -721,7 +745,6 @@ h2 {
     line-height: 1.51;
   }
   .recent,
-  .following,
   .latest {
     margin-top: 2.12rem;
   }
@@ -747,14 +770,26 @@ h2 {
   .community-line {
     font-size: 1.06rem;
   }
-  .year,
+  .papers + .papers {
+    margin-top: 1.85rem;
+  }
+  .papers h2 {
+    margin-bottom: 0.75rem;
+  }
+  .papers .year {
+    grid-template-columns: 3.14rem minmax(0, 1fr);
+  }
+  .papers .entry h3 {
+    font-size: 1.025rem;
+  }
+  .talks .year,
   .career {
     display: block;
   }
-  .yr {
+  .talks .yr {
     margin-bottom: 0.55rem;
   }
-  .year + .year {
+  .talks .year + .year {
     margin-top: 1.27rem;
     padding-top: 1.2rem;
   }
