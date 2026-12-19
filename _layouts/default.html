@@ -16,12 +16,22 @@
           {% if site.logo %}
             <a class="portrait" href="{{ '/' | relative_url }}" aria-label="Home">
               <img src="{{ site.logo | relative_url }}" width="200" height="200" alt="Portrait by Marta Meinardi">
+              {% if site.pronouns %}
+                <svg class="pronoun-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id="portrait-curve" d="M -21 100 A 121 121 0 0 0 221 100"/>
+                  </defs>
+                  <text text-anchor="middle">
+                    <textPath href="#portrait-curve" startOffset="50%">{{ site.pronouns | escape }}</textPath>
+                  </text>
+                </svg>
+              {% endif %}
             </a>
           {% endif %}
           <div class="name">
             {% assign first_name = site.title | split: ' ' | first %}
             <h1><a href="{{ '/' | relative_url }}">{{ first_name }} <em>{{ site.title | remove_first: first_name | strip }}</em></a></h1>
-            {% if site.pronouns %}<span class="pronouns">({{ site.pronouns }})</span>{% endif %}
+            {% if site.pronouns %}<span class="pronouns">{{ site.pronouns | escape }}</span>{% endif %}
           </div>
         </div>
         <div class="details">

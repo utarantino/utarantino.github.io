@@ -133,6 +133,7 @@ main {
   color: var(--ink);
 }
 .portrait {
+  position: relative;
   display: block;
   width: 81%;
   max-width: 12.5rem;
@@ -140,6 +141,22 @@ main {
 .portrait img {
   width: 100%;
   height: auto;
+}
+// The curve follows the photo, with a 21px offset on the 200px portrait.
+.pronoun-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--plum);
+  font: 400 16px var(--display);
+  letter-spacing: 0.036em;
+}
+.pronoun-arc text {
+  transform-origin: center;
+  transform: rotate(-37deg);
 }
 .name {
   display: flex;
@@ -293,9 +310,9 @@ main {
 .navigation a:focus-visible {
   color: var(--hover);
 }
-// The current navigation item doubles as the visible title on single-section pages.
-// Keep these headings available to screen readers and show them in print.
+// Keep the plain pronouns and single-section titles for screen readers and print.
 @media screen {
+  .portrait + .name .pronouns,
   .page-heading {
     position: absolute;
     width: 1px;
@@ -513,6 +530,7 @@ h2 {
   .portrait {
     width: clamp(5.75rem, 15vw, 6.75rem);
     flex: none;
+    container-type: inline-size;
   }
   .name {
     margin: 0;
@@ -521,8 +539,14 @@ h2 {
     font-size: clamp(1.95rem, 5vw, 2.2rem);
     line-height: 1.01;
   }
-  .pronouns {
-    font-size: 0.825rem;
+  // Compensate for SVG scaling to keep the letters near 13px on 80–108px portraits.
+  .pronoun-arc {
+    font-size: 25px;
+    font-size: clamp(21px, calc(50px - 27cqw), 28.5px);
+    letter-spacing: 0.027em;
+  }
+  .pronoun-arc text {
+    transform: rotate(-27deg) scale(1.15);
   }
   .details {
     margin: 0;
@@ -550,7 +574,7 @@ h2 {
     flex-wrap: wrap;
   }
   .navigation {
-    margin: 1.45rem 0 1.52rem;
+    margin: 2.2rem 0 1.52rem;
   }
 }
 // Phones
@@ -576,7 +600,7 @@ h2 {
     font-size: clamp(1.86rem, 8vw, 2.15rem);
   }
   .details {
-    margin-top: 1rem;
+    margin-top: 2rem;
     min-width: 0;
     font-size: 0.92rem;
   }
