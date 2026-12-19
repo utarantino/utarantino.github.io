@@ -457,7 +457,7 @@ h2 {
 .entry h3 a {
   color: var(--plum);
 }
-.talks .entry h3 a {
+.year .entry h3 a {
   color: var(--link);
 }
 .entry h3 a:hover,
@@ -510,28 +510,11 @@ h2 {
   margin-bottom: 1.05rem;
   break-after: avoid;
 }
-.papers .year {
-  grid-template-columns: 4rem minmax(0, 1fr);
-}
-.papers .year + .year {
-  margin-top: 1.35rem;
-}
-.papers .entry + .entry {
-  margin-top: 1.2rem;
-}
-.papers .entry h3 {
-  font-size: 1.0625rem;
-}
-.papers .meta {
-  text-wrap: pretty;
-}
-.archive .entry + .entry {
+.year .entry + .entry {
   margin-top: 1.18rem;
 }
-.talks .year + .year {
-  border-top: 1px solid var(--line);
+.year + .year {
   margin-top: 1.6rem;
-  padding-top: 1.45rem;
 }
 .career {
   grid-template-columns: 7.7rem minmax(0, 1fr);
@@ -778,22 +761,15 @@ h2 {
   .papers h2 {
     margin-bottom: 0.75rem;
   }
-  .papers .year {
-    grid-template-columns: 3.14rem minmax(0, 1fr);
-  }
-  .papers .entry h3 {
-    font-size: 1.025rem;
-  }
-  .talks .year,
+  .year,
   .career {
     display: block;
   }
-  .talks .yr {
+  .year .yr {
     margin-bottom: 0.55rem;
   }
-  .talks .year + .year {
+  .year + .year {
     margin-top: 1.27rem;
-    padding-top: 1.2rem;
   }
   .career + .career {
     margin-top: 1.48rem;
