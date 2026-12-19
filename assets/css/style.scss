@@ -650,7 +650,7 @@ h2 {
     font-size: clamp(1.95rem, 5vw, 2.2rem);
     line-height: 1.01;
   }
-  // Compensate for SVG scaling to keep the letters near 13px on 80–108px portraits.
+  // Compensate for SVG scaling as the portrait changes size.
   .pronoun-arc {
     font-size: 25px;
     font-size: clamp(21px, calc(50px - 27cqw), 28.5px);
@@ -703,19 +703,24 @@ h2 {
     display: block;
   }
   .identity {
-    gap: 1.12rem;
+    justify-content: center;
+    gap: min(6.5vw, 2rem);
   }
   .portrait {
-    width: clamp(5rem, 23vw, 6.1rem);
+    width: clamp(5.5rem, 25vw, 6.625rem);
   }
-  .name {
-    flex: 1;
+  .pronoun-arc text {
+    font-size: 0.9em;
+    transform: rotate(-27deg) scale(1.08);
   }
   .name h1 {
     font-size: clamp(1.86rem, 8vw, 2.15rem);
   }
+  .name h1 em {
+    margin-inline-start: 0.5em;
+  }
   .details {
-    margin-top: 2rem;
+    margin-top: 1.5rem;
     min-width: 0;
     font-size: 0.92rem;
   }
@@ -806,9 +811,6 @@ h2 {
   }
   .name h1 {
     font-size: 1.7rem;
-  }
-  .identity {
-    gap: 0.8rem;
   }
   h2 {
     font-size: 1.3rem;
