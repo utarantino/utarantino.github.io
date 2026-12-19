@@ -135,8 +135,7 @@ main {
 .portrait {
   position: relative;
   display: block;
-  width: 81%;
-  max-width: 12.5rem;
+  width: 100%;
 }
 .portrait img {
   width: 100%;
@@ -165,7 +164,7 @@ main {
   align-items: flex-end;
   align-items: last baseline;
   gap: 0.2rem 0.5rem;
-  margin-top: 1.5rem;
+  margin-top: 1.55rem;
 }
 .name h1 {
   font: 400 clamp(2.375rem, 3.65vw, 2.75rem)/0.99 var(--display);
@@ -186,7 +185,7 @@ main {
   color: var(--quiet);
 }
 .details {
-  margin-top: 1.25rem;
+  margin-top: 1.19rem;
   font-size: 0.97rem;
   line-height: 1.55;
 }
@@ -205,16 +204,12 @@ main {
   color: var(--quiet);
 }
 .contact .office {
-  margin-top: 0.95rem;
+  margin-top: 0.84rem;
 }
 .signature {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 1.4rem 0 1.08rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  justify-items: start;
+  margin-top: 1.19rem;
 }
 .cv {
   display: inline-flex;
@@ -223,22 +218,36 @@ main {
   font-weight: 700;
   color: var(--plum);
 }
-// Rest the two parts of the ItaCa logo on the divider below the CV.
 .boat {
+  width: 100%;
+  margin-top: 0.92rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+// Two layers of water straddle the hull in a 180 × 55 illustration.
+.seascape {
+  display: block;
+  position: relative;
+  width: 100%;
+  fill: var(--quiet);
+}
+.seascape svg {
+  width: 100%;
+  overflow: visible;
+}
+.near-water {
   position: absolute;
-  right: -2px;
-  bottom: -1px;
-  display: grid;
-  place-items: end center;
-  width: 46px;
-  height: 46px;
-  padding-bottom: 1px;
+  inset: 0;
 }
 .ship {
-  width: 41px;
+  position: absolute;
+  left: 58.333%;
+  top: 7%;
+  width: 26.667%;
   aspect-ratio: 1020 / 824;
   display: grid;
-  transform-origin: center 85%;
+  transform-origin: 50% 92%;
 }
 .ship::before,
 .ship::after {
@@ -257,14 +266,58 @@ main {
   mask-image: url("../img/itaca-sail.svg");
   background: var(--sail);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+// The ship follows a single swell. Fade its amplitude on entry and exit.
+@property --itaca-phase {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@property --itaca-motion {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes swell {
+  to { --itaca-phase: 1turn; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boat {
+    --rise: calc(var(--itaca-motion) * sin(var(--itaca-phase)));
+    --slope: calc(var(--itaca-motion) * cos(var(--itaca-phase)));
+    animation: swell 3.2s linear infinite paused;
+    transition: --itaca-motion 0.45s ease-in-out;
+  }
+  .boat:focus-visible {
+    --itaca-motion: 1;
+    animation-play-state: running;
+  }
+  @media (hover: hover) {
+    .boat:hover {
+      --itaca-motion: 1;
+      animation-play-state: running;
+    }
+  }
   .ship {
-    transition: transform 0.19s ease-out;
+    transform: translate(calc(4% * var(--slope)), calc(-5.6% * var(--rise)))
+      rotate(calc(-5deg * var(--slope)));
   }
-  .boat:hover .ship,
-  .boat:focus-visible .ship {
-    transform: translateY(-2px) rotate(-6deg);
+  .crest {
+    transform: translateY(calc(-1.9px * var(--rise))) skewY(calc(-3deg * var(--slope)));
   }
+  .far-water {
+    transform: translate(calc(2px * var(--slope)), calc(-0.9px * var(--rise)));
+  }
+  .wake {
+    transform: translate(calc(-3px * var(--slope)), calc(-1.25px * var(--rise))) scaleX(calc(1 + 0.04 * var(--rise)));
+  }
+  .reflection {
+    transform: translate(calc(2.5px * var(--slope)), calc(-1.35px * var(--rise))) scaleX(calc(1 + 0.18 * var(--slope)));
+  }
+  .ripple {
+    transform: translate(calc(-1.5px * var(--slope)), calc(-0.8px * var(--rise))) scaleX(calc(1 - 0.07 * var(--slope)));
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .more svg {
     transition: transform 0.15s ease-out;
   }
@@ -281,6 +334,36 @@ main {
 }
 .mobile-links {
   display: none;
+}
+// Keep the stepped name and all the links within the portrait's width.
+@media (min-width: 52.51rem) {
+  .profile {
+    width: 12.5rem;
+    justify-self: center;
+  }
+  .name h1 {
+    width: 100%;
+    margin-left: 0;
+  }
+  .name h1 a {
+    width: 100%;
+    text-indent: -0.04em;
+  }
+  .name h1 em {
+    margin-right: -0.03em;
+    text-align: right;
+  }
+  .details {
+    max-width: 11.2rem;
+    margin-inline-start: auto;
+  }
+  .profile .profiles {
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    margin-top: 0.58rem;
+    gap: 0.23rem 1.43rem;
+    font-size: 0.915rem;
+  }
 }
 // Section navigation
 .navigation {
@@ -456,18 +539,24 @@ h2 {
   :root {
     --space: 2.35rem;
   }
-  .portrait {
-    width: 73%;
-    max-width: 10.9rem;
+  .profile {
+    width: 11.75rem;
   }
   .name {
-    margin-top: 1.13rem;
+    margin-top: 1.21rem;
   }
-  .details {
+  .name h1 {
+    font-size: clamp(2.375rem, 3.65vw, 2.6rem);
+  }
+  .details,
+  .signature {
     margin-top: 1rem;
   }
-  .signature {
-    margin: 1rem 0 0.9rem;
+  .contact .office {
+    margin-top: 0.67rem;
+  }
+  .profile .profiles {
+    margin-top: 0.45rem;
   }
   .navigation {
     margin-bottom: 1.4rem;
@@ -495,10 +584,6 @@ h2 {
   }
   .details {
     font-size: 0.95rem;
-  }
-  .profiles {
-    font-size: 0.92rem;
-    column-gap: 0.8rem;
   }
   .intro {
     font-size: 1rem;
@@ -552,15 +637,19 @@ h2 {
   }
   .details {
     margin: 0;
-    min-width: clamp(12.5rem, 33vw, 14.25rem);
+    min-width: clamp(16.32rem, 39vw, 18.3rem);
     font-size: 0.94rem;
   }
   .signature {
-    margin: 0.65rem 0 0;
-    padding: 0 0 0.46rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.45rem;
   }
-  .ship {
-    width: 2.18rem;
+  .boat {
+    width: calc(100% - 9.42rem);
+    margin-top: 0;
+    min-height: 45px;
   }
   .profile .profiles,
   .profile .office {
@@ -612,18 +701,15 @@ h2 {
   .email {
     margin-top: 0.03rem;
   }
-  .signature {
-    padding-bottom: 0.63rem;
-    margin-top: 0.43rem;
-  }
   .cv {
     font-size: 0.925rem;
   }
   .boat {
-    bottom: 0;
+    width: min(45%, 9.1rem);
   }
   .navigation {
     margin: 0.35rem 0 1.2rem;
+    padding-top: 0.45rem;
     padding-bottom: 0.35rem;
     font-size: clamp(0.8rem, 3.85vw, 1rem);
   }
@@ -708,6 +794,7 @@ h2 {
   .profile {
     position: static;
     display: block;
+    width: 100%;
     margin-bottom: 1rem;
   }
   .portrait,
@@ -739,6 +826,8 @@ h2 {
     font-size: 2rem;
   }
   .details {
+    margin-inline-start: 0;
+    max-width: none;
     margin-top: 0.3rem;
   }
   .entry,
