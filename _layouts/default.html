@@ -21,14 +21,15 @@
           <div class="name">
             {% assign first_name = site.title | split: ' ' | first %}
             <h1><a href="{{ '/' | relative_url }}">{{ first_name }} <em>{{ site.title | remove_first: first_name | strip }}</em></a></h1>
-            <p>{{ site.pronouns }}</p>
+            {% if site.pronouns %}<span class="pronouns">({{ site.pronouns }})</span>{% endif %}
           </div>
         </div>
         <div class="details">
-          <div class="contact">
+          <address class="contact">
             <p>IRIF, {{ site.employer }}</p>
-            <p>tarantino <i>at</i> irif <i>dot</i> fr</p>
-          </div>
+            <p class="email">tarantino <i>at</i> irif <i>dot</i> fr</p>
+            <p class="office">{{ site.location }}</p>
+          </address>
           <div class="signature">
             <a class="cv" href="{{ '/cv/cv.pdf' | relative_url }}">Curriculum vitae
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
@@ -39,7 +40,7 @@
               <span class="ship" aria-hidden="true"></span>
             </a>
           </div>
-          <div class="contacts-extra">{% include profiles.html %}</div>
+          {% include profiles.html %}
         </div>
       </header>
 
@@ -51,11 +52,11 @@
           {% endfor %}
         </nav>
         {{ content }}
-        {% unless page.url == '/' %}
-          <a class="return" href="{{ '/' | relative_url }}">{% include arrow.html %} Home</a>
-        {% endunless %}
       </main>
-      <footer class="mobile-links">{% include profiles.html %}</footer>
+      <footer class="mobile-links">
+        {% include profiles.html %}
+        <address class="office">{{ site.location }}</address>
+      </footer>
     </div>
   </body>
 </html>

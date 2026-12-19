@@ -120,8 +120,8 @@ main:focus {
   max-width: 65.25rem;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 23.6% minmax(0, 1fr);
-  column-gap: 9.1%;
+  grid-template-columns: minmax(14.5rem, 24.8%) minmax(0, 1fr);
+  column-gap: 7.9%;
   align-items: start;
   padding: var(--space) 0;
 }
@@ -142,10 +142,15 @@ main {
   height: auto;
 }
 .name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-items: last baseline;
+  gap: 0.2rem 0.5rem;
   margin-top: 1.5rem;
 }
 .name h1 {
-  font: 400 clamp(2.45rem, 4.05vw, 3rem)/0.99 var(--display);
+  font: 400 clamp(2.375rem, 3.65vw, 2.75rem)/0.99 var(--display);
   letter-spacing: -0.036em;
   margin-left: -0.04em;
 }
@@ -157,31 +162,41 @@ main {
 .name h1 em {
   display: block;
 }
-.name p {
-  margin-top: 0.92rem;
-  font-size: 0.965rem;
+.pronouns {
+  font-size: 0.875rem;
+  line-height: 1.3;
   color: var(--quiet);
 }
 .details {
-  margin-top: 2rem;
-  font-size: 1rem;
-  line-height: 1.62;
+  margin-top: 1.25rem;
+  font-size: 0.97rem;
+  line-height: 1.55;
 }
-.contact p {
+.contact,
+.office {
+  font-style: normal;
+}
+.email {
   width: fit-content;
+  margin-top: 0.12rem;
+  color: var(--text);
 }
-.contact p + p {
-  margin-top: 0.22rem;
+.office {
+  font-size: 0.925rem;
+  line-height: 1.5;
+  color: var(--quiet);
+}
+.contact .office {
+  margin-top: 0.95rem;
 }
 .signature {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0.86rem 0 1.38rem;
-  padding: 0 0 0.99rem;
+  margin: 1.4rem 0 1.08rem;
+  padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--line);
-  max-width: 14rem;
 }
 .cv {
   display: inline-flex;
@@ -242,17 +257,9 @@ main {
 .profiles {
   display: grid;
   grid-template-columns: max-content max-content;
-  gap: 0.24rem 1.05rem;
-  width: fit-content;
+  justify-content: space-between;
+  gap: 0.24rem 1rem;
   font-size: 0.945rem;
-}
-address {
-  margin-top: 2.05rem;
-  font:
-    normal 0.95rem/1.5 "DM Sans",
-    system-ui,
-    sans-serif;
-  color: var(--quiet);
 }
 .mobile-links {
   display: none;
@@ -264,16 +271,16 @@ address {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0 0.45rem;
-  margin-bottom: 1.65rem;
-  padding-bottom: 0.65rem;
+  margin-bottom: 1.55rem;
+  padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--line);
-  font: 400 clamp(1.25rem, 1.9vw, 1.51rem)/1.15 var(--display);
-  letter-spacing: -0.025em;
+  font: 400 1.0625rem/1.2 var(--display);
+  letter-spacing: -0.01em;
 }
 .navigation a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2rem;
   color: var(--quiet);
 }
 .navigation a[aria-current] {
@@ -327,16 +334,13 @@ h2 {
   letter-spacing: -0.026em;
   color: var(--plum);
 }
-.more,
-.return {
+.more {
   display: inline-flex;
   align-items: center;
   gap: 0.57rem;
   white-space: nowrap;
   font-size: 0.945rem;
   color: var(--plum);
-}
-.more {
   padding: 0.6rem 0 0.6rem 0.5rem;
   margin: -0.6rem 0;
 }
@@ -421,12 +425,6 @@ h2 {
 .career .meta em {
   font-style: normal;
 }
-.return {
-  margin-top: 2.75rem;
-}
-.return svg {
-  transform: rotate(180deg);
-}
 // Keep the profile in view when the full column fits.
 @media (min-width: 59rem) and (min-height: 53.75rem) {
   .profile {
@@ -446,21 +444,11 @@ h2 {
   .name {
     margin-top: 1.13rem;
   }
-  .name h1 {
-    font-size: 2.63rem;
-  }
-  .name p {
-    margin-top: 0.65rem;
-  }
   .details {
-    margin-top: 1.32rem;
+    margin-top: 1rem;
   }
   .signature {
-    margin: 0.7rem 0 1.05rem;
-    padding-bottom: 0.86rem;
-  }
-  address {
-    margin-top: 1.25rem;
+    margin: 1rem 0 0.9rem;
   }
   .navigation {
     margin-bottom: 1.4rem;
@@ -483,8 +471,8 @@ h2 {
 @media (min-width: 52.51rem) and (max-width: 66rem) {
   .layout {
     width: 92%;
-    grid-template-columns: 13.9rem minmax(0, 1fr);
-    column-gap: 5.8%;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    column-gap: 4.7%;
   }
   .details {
     font-size: 0.95rem;
@@ -515,42 +503,41 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.8rem;
+    gap: 1.3rem;
   }
   .identity {
     display: flex;
     align-items: center;
-    gap: 1.3rem;
+    gap: 1rem;
   }
   .portrait {
-    width: 6.75rem;
+    width: clamp(5.75rem, 15vw, 6.75rem);
     flex: none;
   }
   .name {
     margin: 0;
   }
   .name h1 {
-    font-size: 2.2rem;
+    font-size: clamp(1.95rem, 5vw, 2.2rem);
     line-height: 1.01;
   }
-  .name p {
-    margin-top: 0.45rem;
-    font-size: 0.885rem;
+  .pronouns {
+    font-size: 0.825rem;
   }
   .details {
     margin: 0;
-    min-width: 14.25rem;
+    min-width: clamp(12.5rem, 33vw, 14.25rem);
     font-size: 0.94rem;
   }
   .signature {
     margin: 0.65rem 0 0;
     padding: 0 0 0.46rem;
-    max-width: none;
   }
   .ship {
     width: 2.18rem;
   }
-  .contacts-extra {
+  .profile .profiles,
+  .profile .office {
     display: none;
   }
   .mobile-links {
@@ -561,9 +548,6 @@ h2 {
     justify-content: space-between;
     gap: 1.3rem;
     flex-wrap: wrap;
-  }
-  .mobile-links address {
-    margin: 0;
   }
   .navigation {
     margin: 1.45rem 0 1.52rem;
@@ -591,22 +575,15 @@ h2 {
   .name h1 {
     font-size: clamp(1.86rem, 8vw, 2.15rem);
   }
-  .name p {
-    font-size: 0.85rem;
-    margin-top: 0.4rem;
-  }
   .details {
     margin-top: 1rem;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    font-size: 0.895rem;
+    font-size: 0.92rem;
   }
   .contact {
     line-height: 1.5;
   }
-  .contact p + p {
+  .email {
     margin-top: 0.03rem;
   }
   .signature {
@@ -620,9 +597,9 @@ h2 {
     bottom: 0;
   }
   .navigation {
-    margin: 0.45rem 0 1.2rem;
-    padding-bottom: 0.45rem;
-    font-size: clamp(0.8rem, 4vw, 1.15rem);
+    margin: 0.35rem 0 1.2rem;
+    padding-bottom: 0.35rem;
+    font-size: clamp(0.8rem, 3.85vw, 1rem);
   }
   .navigation a {
     min-height: 2.47rem;
@@ -712,9 +689,9 @@ h2 {
   }
   .portrait,
   .signature,
-  .contacts-extra,
+  .profile .office,
+  .profile .profiles,
   .navigation,
-  .return,
   .mobile-links,
   .more {
     display: none;
