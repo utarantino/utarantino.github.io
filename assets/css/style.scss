@@ -155,7 +155,8 @@ main {
   letter-spacing: 0.036em;
 }
 .pronoun-arc text {
-  transform-origin: center;
+  // Use the 200×200 viewBox centre. WebKit resolves "center" against the text.
+  transform-origin: 100px 100px;
   transform: rotate(-37deg);
 }
 .name {
