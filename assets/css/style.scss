@@ -474,25 +474,12 @@ h2 {
   max-width: 100%;
 }
 .entry-new {
-  position: relative;
-  vertical-align: 0.12em;
-  margin-inline-start: 0.18em;
-  padding-inline: 0.39em;
-  font: italic 400 0.78em/1 var(--display);
+  vertical-align: 0.09em;
+  margin-inline-start: 0.22em;
+  font: italic 400 0.84em/1 var(--display);
   letter-spacing: 0;
   color: var(--sail);
   white-space: nowrap;
-}
-// Tilt the outline independently so the lettering follows the title.
-.entry-new::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -0.18em;
-  border: 1px solid currentColor;
-  border-radius: 54% 46% 52% 48% / 56% 49% 51% 44%;
-  transform: rotate(-6deg);
-  opacity: 0.74;
-  pointer-events: none;
 }
 .invited-talk {
   font: italic 400 1em/1 var(--display);
