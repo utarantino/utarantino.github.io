@@ -14,7 +14,7 @@
       <header class="profile">
         <div class="identity">
           {% if site.logo %}
-            <a class="portrait" href="{{ '/' | relative_url }}" aria-label="Home">
+            <div class="portrait">
               <img src="{{ site.logo | relative_url }}" width="200" height="200" alt="Portrait by Marta Meinardi">
               {% if site.pronouns %}
                 <svg class="pronoun-arc" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
@@ -26,29 +26,21 @@
                   </text>
                 </svg>
               {% endif %}
-            </a>
+            </div>
           {% endif %}
           <div class="name">
             {% assign first_name = site.title | split: ' ' | first %}
-            <h1><a href="{{ '/' | relative_url }}">{{ first_name }} <em>{{ site.title | remove_first: first_name | strip }}</em></a></h1>
+            <h1>{{ first_name }} <em>{{ site.title | remove_first: first_name | strip }}</em></h1>
             {% if site.pronouns %}<span class="pronouns">{{ site.pronouns | escape }}</span>{% endif %}
           </div>
         </div>
         <div class="details">
           <address class="contact">
-            <p>IRIF, {{ site.employer }}</p>
             <p class="email">tarantino <i>at</i> irif <i>dot</i> fr</p>
+            <a class="cv" href="{{ '/cv/cv.pdf' | relative_url }}" aria-label="Curriculum vitae (PDF)">CV</a>
             <p class="office">{{ site.location }}</p>
           </address>
-          <div class="signature">
-            <a class="cv" href="{{ '/cv/cv.pdf' | relative_url }}">Curriculum vitae
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                <path d="M1.5 10.5 10.5 1.5m-8 0h8v8"/>
-              </svg>
-            </a>
-            {% include profiles.html %}
-            {% include itaca.html %}
-          </div>
+          {% include itaca.html %}
         </div>
       </header>
 
@@ -61,8 +53,7 @@
         </nav>
         {{ content }}
       </main>
-      <footer class="mobile-links">
-        {% include profiles.html %}
+      <footer class="mobile-office">
         <address class="office">{{ site.location }}</address>
       </footer>
     </div>
