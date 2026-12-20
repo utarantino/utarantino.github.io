@@ -393,9 +393,6 @@ h2 {
 .intro + .news {
   margin-top: 2.08rem;
 }
-.news + .news {
-  margin-top: 2.18rem;
-}
 .news-heading {
   display: flex;
   align-items: center;
@@ -414,12 +411,6 @@ h2 {
   height: 1px;
   margin-top: 0.17rem;
   background: var(--line);
-}
-.news-heading h3 {
-  order: 1;
-  font: italic 400 1.15rem/1.24 var(--display);
-  letter-spacing: -0.012em;
-  color: var(--quiet);
 }
 .news dl {
   display: grid;
@@ -503,7 +494,7 @@ h2 {
   font-size: 0.91em;
   margin-left: 0.28em;
 }
-// Papers, talks, teaching and community
+// Year groups and activities
 .year,
 .career {
   display: grid;
@@ -722,8 +713,7 @@ h2 {
   h2 {
     font-size: 1.475rem;
   }
-  .intro + .news,
-  .news + .news {
+  .intro + .news {
     margin-top: 1.75rem;
   }
   .news-heading {
