@@ -479,6 +479,21 @@ h2 {
   display: inline-block;
   max-width: 100%;
 }
+.entry-new {
+  position: relative;
+  top: -0.36em;
+  margin-inline-start: 0.12em;
+  font: italic 400 0.755em/1 var(--display);
+  letter-spacing: 0.005em;
+  color: var(--sail);
+  white-space: nowrap;
+}
+.invited-talk {
+  font: italic 400 1em/1 var(--display);
+  letter-spacing: -0.006em;
+  color: var(--plum);
+  white-space: nowrap;
+}
 .tag {
   white-space: nowrap;
   color: var(--link);
