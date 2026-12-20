@@ -380,7 +380,11 @@ main {
 // Biography and news
 .intro {
   line-height: 1.57;
-  text-wrap: pretty;
+}
+.intro,
+.intro + .news dl {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .intro p + p {
   margin-top: 1.05rem;
@@ -474,11 +478,10 @@ h2 {
   max-width: 100%;
 }
 .entry-new {
-  position: relative;
-  top: -0.36em;
-  margin-inline-start: 0.12em;
-  font: italic 400 0.755em/1 var(--display);
-  letter-spacing: 0.005em;
+  vertical-align: 0.09em;
+  margin-inline-start: 0.22em;
+  font: italic 400 0.84em/1 var(--display);
+  letter-spacing: 0;
   color: var(--sail);
   white-space: nowrap;
 }
@@ -687,7 +690,8 @@ h2 {
   }
   .identity {
     justify-content: center;
-    gap: clamp(0rem, 6.5vw, 2rem);
+    flex-wrap: wrap;
+    gap: 1.15rem clamp(0rem, 6.5vw, 2rem);
   }
   .portrait {
     width: clamp(5.5rem, 25vw, 6.625rem);
@@ -747,6 +751,7 @@ h2 {
   .intro {
     font-size: 1rem;
     line-height: 1.51;
+    text-wrap: pretty;
   }
   h2 {
     font-size: 1.475rem;
