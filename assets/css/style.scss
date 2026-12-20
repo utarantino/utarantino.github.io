@@ -478,13 +478,23 @@ h2 {
   display: inline-block;
   max-width: 100%;
 }
+// Keep the note in its own column, centred on the first line of the title.
+.entry h3:has(> .entry-new) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  column-gap: 0.65em;
+}
 .entry-new {
-  vertical-align: 0.09em;
-  margin-inline-start: 0.22em;
+  display: inline-grid;
+  place-items: center;
+  height: 1.36em;
+  height: 1lh;
+  color: var(--sail);
+}
+.entry-new i {
   font: italic 400 0.84em/1 var(--display);
   letter-spacing: 0;
-  color: var(--sail);
-  white-space: nowrap;
+  text-box: trim-both ex alphabetic;
 }
 .invited-talk {
   font: italic 400 1em/1 var(--display);

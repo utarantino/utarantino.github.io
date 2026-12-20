@@ -9,7 +9,7 @@
 {% if include.archive and include.item.new_until %}
   {% assign today = site.time | date: '%Y-%m-%d' %}
   {% if today <= include.item.new_until %}
-    {% assign title = title | append: '&nbsp;<span class="entry-new">new</span>' %}
+    {% assign title = title | append: ' <span class="entry-new"><i>new</i></span>' %}
   {% endif %}
 {% endif %}
 <li class="entry">
