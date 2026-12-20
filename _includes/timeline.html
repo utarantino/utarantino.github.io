@@ -3,7 +3,7 @@
     <p class="yr">{{ group.date }}</p>
     <ul class="entries">
       {% for item in group.items %}
-        {% include entry.html item=item talks=include.talks archive=true %}
+        {% include entry.html item=item talks=include.talks %}
       {% endfor %}
     </ul>
   </div>

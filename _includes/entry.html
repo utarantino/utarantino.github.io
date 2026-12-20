@@ -6,12 +6,6 @@
   {% capture link %}<a aria-label="{{ title | strip_html | escape_once }} — {{ venue | escape_once }} (PDF)" {% endcapture %}
   {% assign title = title | replace_first: '<a ', link %}
 {% endif %}
-{% if include.archive and include.item.new_until %}
-  {% assign today = site.time | date: '%Y-%m-%d' %}
-  {% if today <= include.item.new_until %}
-    {% assign title = title | append: ' <span class="entry-new"><i>new</i></span>' %}
-  {% endif %}
-{% endif %}
 <li class="entry">
   <h3>{{ title }}</h3>
   {% for line in include.item.lines offset:1 %}
