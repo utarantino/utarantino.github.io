@@ -509,10 +509,12 @@ h2 {
   font-variant-numeric: tabular-nums;
   color: var(--quiet);
 }
-.papers + .papers {
+.papers + .papers,
+.news-year + .news-year {
   margin-top: 2.1rem;
 }
-.papers h2 {
+.papers h2,
+.news-year h2 {
   font: italic 400 1.14rem/1.2rem var(--display);
   letter-spacing: -0.009em;
   text-align: center;
@@ -744,10 +746,12 @@ h2 {
   .community-line {
     font-size: 1.06rem;
   }
-  .papers + .papers {
+  .papers + .papers,
+  .news-year + .news-year {
     margin-top: 1.85rem;
   }
-  .papers h2 {
+  .papers h2,
+  .news-year h2 {
     margin-bottom: 0.75rem;
   }
   .year,

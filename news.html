@@ -3,13 +3,10 @@ layout: default
 title: News
 permalink: /news/
 ---
-<section class="news" aria-labelledby="archive-title">
-  <h2 class="page-heading" id="archive-title">{{ page.title }}</h2>
-  {% assign years = site.data.news | group_by_exp: "item", "item.date | slice: 0, 4" %}
-  {% for year in years %}
-    <div class="year">
-      <h3 class="yr" id="news-{{ year.name }}"><time datetime="{{ year.name }}">{{ year.name }}</time></h3>
-      {% include news-list.html items=year.items %}
-    </div>
-  {% endfor %}
-</section>
+{% assign years = site.data.news | group_by_exp: "item", "item.date | slice: 0, 4" %}
+{% for year in years %}
+  <section class="news news-year" aria-labelledby="news-{{ year.name }}">
+    <h2 id="news-{{ year.name }}"><time datetime="{{ year.name }}">{{ year.name }}</time></h2>
+    {% include news-list.html items=year.items %}
+  </section>
+{% endfor %}
