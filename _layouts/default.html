@@ -34,14 +34,7 @@
             {% if site.pronouns %}<span class="pronouns">{{ site.pronouns | escape }}</span>{% endif %}
           </div>
         </div>
-        <div class="details">
-          <address class="contact">
-            <p class="email">tarantino <i>at</i> irif <i>dot</i> fr</p>
-            <a class="cv" href="{{ '/cv/cv.pdf' | relative_url }}" aria-label="Curriculum vitae (PDF)">CV</a>
-            <p class="office">{{ site.location }}</p>
-          </address>
-          {% include itaca.html %}
-        </div>
+        {% include contact.html %}
       </header>
 
       <main id="main-content" tabindex="-1">
@@ -53,8 +46,8 @@
         </nav>
         {{ content }}
       </main>
-      <footer class="mobile-office">
-        <address class="office">{{ site.location }}</address>
+      <footer class="mobile-footer">
+        {% include contact.html %}
       </footer>
     </div>
   </body>

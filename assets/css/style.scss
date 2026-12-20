@@ -315,7 +315,7 @@ main {
     transform: translate(calc(-1.5px * var(--slope)), calc(-0.8px * var(--rise))) scaleX(calc(1 - 0.07 * var(--slope)));
   }
 }
-.mobile-office {
+.mobile-footer {
   display: none;
 }
 // Stagger the two lines equally around the centre of the portrait.
@@ -590,7 +590,7 @@ h2 {
     grid-template-columns: 5.86rem minmax(0, 1fr);
   }
 }
-// Move the office address below the main content on narrow screens.
+// The footer holds the office address on tablets and all contact details on phones.
 @media (max-width: 52.5rem) {
   .layout {
     display: block;
@@ -652,7 +652,7 @@ h2 {
   .profile .office {
     display: none;
   }
-  .mobile-office {
+  .mobile-footer {
     display: block;
     margin-top: 2.4rem;
     border-top: 1px solid var(--line);
@@ -660,6 +660,19 @@ h2 {
   }
   .navigation {
     margin: 2.2rem 0 1.52rem;
+  }
+}
+@media (min-width: 38.01rem) and (max-width: 52.5rem) {
+  .mobile-footer .details {
+    display: block;
+  }
+  .mobile-footer .office {
+    margin-top: 0;
+  }
+  .mobile-footer .email,
+  .mobile-footer .cv,
+  .mobile-footer .boat {
+    display: none;
   }
 }
 // Phones
@@ -674,7 +687,7 @@ h2 {
   }
   .identity {
     justify-content: center;
-    gap: min(6.5vw, 2rem);
+    gap: clamp(0rem, 6.5vw, 2rem);
   }
   .portrait {
     width: clamp(5.5rem, 25vw, 6.625rem);
@@ -689,18 +702,28 @@ h2 {
   .name h1 em {
     margin-inline-start: 0.5em;
   }
-  .details {
-    margin: 1.5rem auto 0;
-    max-width: clamp(19rem, 83vw, 21rem);
+  .profile .details {
+    display: none;
+  }
+  .mobile-footer .details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0 auto;
+    max-width: 21.5rem;
     min-width: 0;
-    min-height: 3.88rem;
     font-size: 0.92rem;
   }
   .contact {
     line-height: 1.5;
   }
+  .boat {
+    flex: 1 1 6rem;
+    max-width: 10.5rem;
+  }
   .navigation {
-    margin: 0.35rem 0 1.2rem;
+    margin: 1.32rem 0 1.2rem;
     padding-top: 0.45rem;
     padding-bottom: 0.35rem;
     font-size: clamp(0.8rem, 3.85vw, 1rem);
@@ -800,7 +823,7 @@ h2 {
   .boat,
   .profile .office,
   .navigation,
-  .mobile-office {
+  .mobile-footer {
     display: none;
   }
   .name h1 em {
@@ -824,7 +847,7 @@ h2 {
     font-size: 2rem;
     padding: 0;
   }
-  .details {
+  .profile .details {
     display: block;
     margin-top: 0.3rem;
   }
