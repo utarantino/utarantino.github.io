@@ -383,7 +383,6 @@ main {
 }
 .intro,
 .intro + .news dl {
-  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .intro p + p {
@@ -421,6 +420,8 @@ h2 {
   gap: 0.99rem;
   margin: 0;
   font-size: 1.02rem;
+}
+.news-year dl {
   text-wrap: pretty;
 }
 .news dl > div {
@@ -751,7 +752,6 @@ h2 {
   .intro {
     font-size: 1rem;
     line-height: 1.51;
-    text-wrap: pretty;
   }
   h2 {
     font-size: 1.475rem;
