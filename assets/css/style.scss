@@ -380,7 +380,11 @@ main {
 // Biography and news
 .intro {
   line-height: 1.57;
-  text-wrap: pretty;
+}
+.intro,
+.intro + .news dl {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .intro p + p {
   margin-top: 1.05rem;
@@ -686,7 +690,8 @@ h2 {
   }
   .identity {
     justify-content: center;
-    gap: clamp(0rem, 6.5vw, 2rem);
+    flex-wrap: wrap;
+    gap: 1.15rem clamp(0rem, 6.5vw, 2rem);
   }
   .portrait {
     width: clamp(5.5rem, 25vw, 6.625rem);
@@ -746,6 +751,7 @@ h2 {
   .intro {
     font-size: 1rem;
     line-height: 1.51;
+    text-wrap: pretty;
   }
   h2 {
     font-size: 1.475rem;
