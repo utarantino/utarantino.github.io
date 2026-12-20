@@ -658,17 +658,17 @@ h2 {
     border-top: 1px solid var(--line);
     padding-top: 1.2rem;
   }
-  .navigation {
-    margin: 2.2rem 0 1.52rem;
-  }
-}
-@media (min-width: 38.01rem) and (max-width: 52.5rem) {
   .mobile-footer .details {
     display: block;
   }
   .mobile-footer .office {
     margin-top: 0;
   }
+  .navigation {
+    margin: 2.2rem 0 1.52rem;
+  }
+}
+@media (min-width: 38.01rem) and (max-width: 52.5rem) {
   .mobile-footer .email,
   .mobile-footer .cv,
   .mobile-footer .boat {
@@ -706,21 +706,34 @@ h2 {
     display: none;
   }
   .mobile-footer .details {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
     margin: 0 auto;
     max-width: 21.5rem;
     min-width: 0;
-    font-size: 0.92rem;
+    font-size: clamp(0.82rem, 4vw, 0.92rem);
   }
-  .contact {
+  .mobile-footer .contact {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 0.75rem;
     line-height: 1.5;
+    text-wrap: balance;
   }
-  .boat {
-    flex: 1 1 6rem;
+  .mobile-footer .email {
+    align-self: end;
+    white-space: normal;
+  }
+  .mobile-footer .cv {
+    align-self: start;
+  }
+  .mobile-footer .office {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: inherit;
+  }
+  .mobile-footer .boat {
     max-width: 10.5rem;
+    margin: 0.75rem auto 0;
   }
   .navigation {
     margin: 1.32rem 0 1.2rem;
