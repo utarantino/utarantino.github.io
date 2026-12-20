@@ -424,7 +424,7 @@ h2 {
   margin: -0.6rem 0;
 }
 .entry + .entry {
-  margin-top: 1.33rem;
+  margin-top: 0.875rem;
 }
 .entry h3,
 .career h3,
@@ -506,9 +506,6 @@ h2 {
   margin-bottom: 1.05rem;
   break-after: avoid;
 }
-.year .entry + .entry {
-  margin-top: 1.18rem;
-}
 .year + .year {
   margin-top: 1.6rem;
 }
@@ -561,9 +558,6 @@ h2 {
   }
   .section-top {
     margin-bottom: 1rem;
-  }
-  .entry + .entry {
-    margin-top: 1.05rem;
   }
 }
 @media (min-width: 52.51rem) and (max-width: 66rem) {
