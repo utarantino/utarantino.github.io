@@ -1,68 +1,85 @@
 # Newest first. The first three entries marked home also appear below the bio.
 # A home_label can replace the date label on the homepage only.
 - date: "2026-12-21"
-  label: Event
+  label: 21–22 Dec
   home: true
-  home_label: 21–22 Dec
   text: >-
     I’m co-organising the [7th ItaCa Workshop](https://progetto-itaca.github.io/ItaCa-26/)
     in Florence, where I’ll also speak about [conceptual completions of doctrines](/files/slides/ItaCa-workshop-2026.pdf).
 
 - date: "2026-11"
-  label: New preprint
+  label: November
   home: true
   text: >-
     [Gabriel Saadia](https://gabriel-saadia.github.io) and I posted our paper on
     [categorified notions of convergence](https://arxiv.org/abs/2611.08124) to arXiv.
 
 - date: "2026-11"
-  label: New talk
+  label: November
   text: >-
-    I spoke about [arrow algebras and modified realizability](/files/slides/chocola-11-26.pdf)
-    at the CHoCoLa seminar.
+    I was invited to speak about [arrow algebras and modified realizability](/files/slides/chocola-11-26.pdf)
+    at the CHoCoLa seminar in Lyon.
 
 - date: "2026-10"
-  label: New preprint
+  label: October
   text: >-
     [Ivan Di Liberti](https://diliberti.github.io/), [Lingyuan Ye](https://yelingyuan.fr/)
     and I posted our preprint [Logics vs doctrines, a mirror symmetry](https://arxiv.org/abs/2610.29771).
 
 - date: "2026"
-  label: Teaching
+  label: Autumn
   home: true
   home_label: This term
   text: >-
     I’m giving exercise classes for [Logique](/teaching/) at Université Paris Cité.
 
 - date: "2026-07"
-  label: New preprint
+  label: July
   text: >-
     [Ivan Di Liberti](https://diliberti.github.io/), [Lingyuan Ye](https://yelingyuan.fr/)
-    and I wrote a paper on [conceptual completeness for subgeometric logics](https://arxiv.org/abs/2607.02250).
+    and I wrote a paper on [conceptual completeness for fragments of geometric logics](https://arxiv.org/abs/2607.02250).
 
 - date: "2026-06"
-  label: Event
+  label: June
   text: >-
-    I co-organised the [Ultracategories and Stone Duality](https://www.irif.fr/rencontres/pps2026/ultracategories-workshop) workshop, in Paris.
+    I co-organised the [Ultracategories and Stone Duality](https://www.irif.fr/rencontres/pps2026/ultracategories-workshop) workshop, at IRIF.
 
 - date: "2026-04"
-  label: Publication
+  label: April
   text: >-
-    My paper on [toposes with enough points](https://www.sciencedirect.com/science/article/pii/S0022404926001003) was published in the Journal of Pure and Applied Algebra!
+    My paper on [toposes with enough points as categories of étale spaces](https://www.sciencedirect.com/science/article/pii/S0022404926001003) was published in the Journal of Pure and Applied Algebra!
+
+- date: "2026-01"
+  label: January
+  text: >-
+    [Quentin Aristote](https://quentin.aristote.fr) and I posted our preprint
+    [Profunctorial algebras](https://arxiv.org/abs/2601.22721) to arXiv.
 
 - date: "2025"
-  label: Teaching
+  label: Autumn
   text: >-
     I taught lab classes for [Programmation 1](/teaching/) at Université Paris Cité.
 
-- date: "2025-06"
-  label: New preprint
+- date: "2025-08"
+  label: August
   text: >-
-    [Joshua Wrigley](https://jlwrigley.github.io) and I posted our preprint on
-    [ultracategories via Kan extensions of relative monads](https://arxiv.org/abs/2506.09788).
+    [Sam van Gool](https://samvangool.net), [Jérémie Marquès](https://jeremie-marques.name)
+    and I posted our preprint [Toposes with enough points as categories of étale spaces](https://arxiv.org/abs/2508.09604) to arXiv.
+
+- date: "2025-07"
+  label: July
+  text: >-
+    I gave a plenary talk about [where ultracategories come from](/files/slides/ct2025.pdf)
+    at CT2025 in Brno.
 
 - date: "2025-06"
-  label: Award
+  label: June
+  text: >-
+    [Joshua Wrigley](https://jlwrigley.github.io) and I posted our preprint on
+    [making ultracategories emerge naturally](https://arxiv.org/abs/2506.09788).
+
+- date: "2025-06"
+  label: June
   text: >-
     My [Master’s thesis](/files/master-thesis.pdf) won the
     [2025 AILA 3+2 Award](https://www.ailalogica.it/2025/06/13/vincitori-premio-32-edizione-2025/)!
