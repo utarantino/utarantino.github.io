@@ -44,6 +44,11 @@
   text: >-
     I co-organised the [Ultracategories and Stone Duality](https://www.irif.fr/rencontres/pps2026/ultracategories-workshop) workshop, at IRIF.
 
+- date: "2026-05"
+  label: May
+  text: >-
+    I visited Peter LeFanu Lumsdaine and Ivan Di Liberti and gave talks at the [Stockholm Logic Seminar](/files/slides/slides-stk.pdf) and the [Gothenburg Logic Seminar](/files/slides/slides-gbg.pdf).
+
 - date: "2026-04"
   label: April
   text: >-
@@ -54,6 +59,12 @@
   text: >-
     [Quentin Aristote](https://quentin.aristote.fr) and I posted our preprint
     [Profunctorial algebras](https://arxiv.org/abs/2601.22721) to arXiv.
+
+- date: "2025-11"
+  label: November
+  text: >-
+    I gave an invited talk at ItaCa Fest on [ultracategories via Kan extensions of relative monads](/files/slides/ItaCa-11-25.pdf).
+    A [recording](https://www.youtube.com/watch?v=Cflcf0VpsCE) is available!
 
 - date: "2025"
   label: Autumn
@@ -83,3 +94,14 @@
   text: >-
     My [Master’s thesis](/files/master-thesis.pdf) won the
     [2025 AILA 3+2 Award](https://www.ailalogica.it/2025/06/13/vincitori-premio-32-edizione-2025/)!
+
+- date: "2025-01"
+  label: January
+  text: >-
+    My paper on [arrow algebras and modified realizability](https://tac.mta.ca/tac/volumes/44/4/44-04abs.html) was published in Theory and Applications of Categories!
+
+- date: "2024-10"
+  label: October
+  text: >-
+    I started my PhD at [IRIF](https://www.irif.fr) under the supervision of
+    [Sam van Gool](https://samvangool.net), with an IDEX scholarship from Université Paris Cité!
