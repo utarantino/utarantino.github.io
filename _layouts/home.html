@@ -5,18 +5,12 @@ layout: default
   {{ content }}
 </section>
 
-<section class="recent">
-  <div class="section-top">
-    <h2>Recent preprints</h2>
-    <a class="more" href="{{ '/papers/' | relative_url }}">All papers {% include arrow.html %}</a>
-  </div>
-  {% include recent.html data=site.data.preprints count=2 %}
-</section>
-
-<section class="latest">
-  <div class="section-top">
-    <h2>Talks</h2>
-    <a class="more" href="{{ '/talks/' | relative_url }}">All talks {% include arrow.html %}</a>
-  </div>
-  {% include recent.html data=site.data.talks count=1 talks=true %}
-</section>
+{% assign highlights = site.data.news | where: "home", true | slice: 0, 3 %}
+{% if highlights.size > 0 %}
+  <section class="news" aria-labelledby="news-title">
+    <header class="news-heading">
+      <h2 id="news-title"><a href="{{ '/news/' | relative_url }}" aria-label="News archive">News</a></h2>
+    </header>
+    {% include news-list.html items=highlights home=true %}
+  </section>
+{% endif %}

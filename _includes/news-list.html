@@ -1,0 +1,19 @@
+{% assign periods = include.items | group_by: "label" %}
+{% assign local_link = '/' | relative_url | prepend: '](' %}
+<dl>
+  {% for period in periods %}
+    {% assign first = period.items | first %}
+    <div>
+      <dt>
+        <time datetime="{{ first.date }}">
+          {% if include.home and first.home_label %}{{ first.home_label }}{% else %}{{ period.name }}{% endif %}
+        </time>
+      </dt>
+      <dd>
+        {% for note in period.items %}
+          {{ note.text | replace: '](/', local_link | markdownify }}
+        {% endfor %}
+      </dd>
+    </div>
+  {% endfor %}
+</dl>

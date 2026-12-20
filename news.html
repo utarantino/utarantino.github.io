@@ -1,0 +1,15 @@
+---
+layout: default
+title: News
+permalink: /news/
+---
+{% assign years = site.data.news | group_by_exp: "item", "item.date | slice: 0, 4" %}
+{% for year in years %}
+  <section class="news" aria-labelledby="news-{{ year.name }}">
+    <header class="news-heading">
+      {% if forloop.first %}<h2>News</h2>{% endif %}
+      <h3 id="news-{{ year.name }}"><time datetime="{{ year.name }}">{{ year.name }}</time></h3>
+    </header>
+    {% include news-list.html items=year.items %}
+  </section>
+{% endfor %}
