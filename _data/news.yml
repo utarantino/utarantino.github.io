@@ -1,11 +1,11 @@
 # Newest first. The first three entries marked home also appear below the bio.
 # A home_label can replace the date label on the homepage only.
 - date: "2026-12-21"
-  label: 21–22 Dec
+  label: December
   home: true
   text: >-
-    I’m co-organising the [7th ItaCa Workshop](https://progetto-itaca.github.io/ItaCa-26/)
-    in Florence, where I’ll also speak about [conceptual completions of doctrines](/files/slides/ItaCa-workshop-2026.pdf).
+    I co-organized the [7th ItaCa Workshop](https://progetto-itaca.github.io/ItaCa-26/),
+    in Florence, where I also spoke about [conceptual completions of doctrines](/files/slides/ItaCa-workshop-2026.pdf).
 
 - date: "2026-11"
   label: November
@@ -42,7 +42,7 @@
 - date: "2026-06"
   label: June
   text: >-
-    I co-organised the [Ultracategories and Stone Duality](https://www.irif.fr/rencontres/pps2026/ultracategories-workshop) workshop, at IRIF.
+    I co-organised the [Ultracategories and Stone Duality workshop](https://www.irif.fr/rencontres/pps2026/ultracategories-workshop), at IRIF.
 
 - date: "2026-05"
   label: May
