@@ -29,7 +29,6 @@
   --link: #702963;
   --hover: #a12651;
   --line: #dfceca;
-  --hull: #382627;
   --sail: #a44323;
   --space: clamp(2rem, 4.35vw, 4rem);
   --display: "Fraunces", Georgia, serif;
@@ -47,7 +46,6 @@
     --link: #f58faf;
     --hover: #ffbe91;
     --line: #563942;
-    --hull: #ebdacc;
     --sail: #f49766;
   }
 }
@@ -231,7 +229,7 @@ main {
   display: block;
   position: relative;
   width: 100%;
-  fill: var(--hull);
+  fill: var(--text);
 }
 .seascape svg {
   width: 100%;
@@ -257,7 +255,7 @@ main {
 .ship::before {
   -webkit-mask-image: url("../img/itaca-hull.svg");
   mask-image: url("../img/itaca-hull.svg");
-  background: var(--hull);
+  background: var(--text);
 }
 .ship::after {
   -webkit-mask-image: url("../img/itaca-sail.svg");
